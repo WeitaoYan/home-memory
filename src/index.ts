@@ -18,6 +18,9 @@ interface AuthedUser {
 
 const AUTH_BASE = "https://auth.ikber.cc"
 const HOME_URL = "https://home.ikber.cc/"
+
+// favicon：复用 auth 站同款 ikber.cc 图标（内嵌 base64，避免浏览器默认请求 404）
+const FAVICON_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAACTElEQVR4Xu2YMU7DMBSGXxlZygXK0qELElNVxFB17iV6AmYO0hNwA6bOjCCmSl06s3QEBtaykMo82S/P9m8nafxJGfJsJ/k/O0nTwfF6ciRfdnteaY6bCa94ccELfaMI4IVa2rT8AegF7PZnF57UAs4weIVOwBlTBPBC3ygCeKFvFAG8YCXy93abGXh/DLXpNwFgYnQrwARw0jbhL+DMKAJ4oW8UAbzQN/xfgyEoXp2f3890df/Iy8nJI8Dg7emFl4iIaLZa8FIWst4CrvBU05aSbAI0ATV90GQR4BPMpy+C5AJCAoWMCSW5ABez1aKxB59JUgGumTSDuyS4xqJJJsAVwBbYViPhGEiSCEBeOPJYNuACpAt2zTTVtEnHjAUqQLpQKWCF1Ec6dgxQAS6kYByfvghgAlwzFBLINcZ1jhggH0MpLkzCJSiE6BWQOzyBzxktoOsUAbzgC/J+1II8J+QhyNHeozyIZhwfE0v0CuBoQlSYfbXjtP20wAV0jSKAF1IwC/zzI2SML1kEtJneC4h+DW5ef3ipEZZ3l7ykIskKWH58nTaO1NYEcAE8mLkvtVX7kpyH99vThgIuIBQemu/z0Hw/lGwCeCATqY2AYW1kE2BjMxqK4dHL3QZUgBTGhtR/fJjz0j/W0y0vBQEVYKNulm3kCk85BPiSMzy1ScD4MBfDr6dbeHjKIUCz/KXglGDWTaACNqOhuG+jyfCEFkB/oastltThKdfHkHkbcDG293xI8NCPoSwC6jAlhISnrgtA0JiArgN/CHaNX4rq6Jg7HHUlAAAAAElFTkSuQmCC'
 const INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
 function loginUrl(): string {
@@ -88,6 +91,13 @@ export default {
 
     if (url.pathname === "/" && request.method === "GET") {
       return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8" } })
+    }
+
+    if (url.pathname === "/favicon.ico" && request.method === "GET") {
+      const bytes = Uint8Array.from(atob(FAVICON_B64), (ch) => ch.charCodeAt(0))
+      return new Response(bytes, {
+        headers: { "Cache-Control": "public, max-age=86400", "content-type": "image/png" },
+      })
     }
 
     if (url.pathname === "/api/me" && request.method === "GET") {
