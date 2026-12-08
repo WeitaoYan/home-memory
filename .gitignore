@@ -1,0 +1,15 @@
+# 密钥与本地配置（绝不进仓库）
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*.p12
+*.pfx
+
+# 依赖与构建产物
+node_modules/
+dist/
+.wrangler/

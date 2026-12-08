@@ -1,0 +1,1 @@
+{"description":"家庭存储记忆体 v1：全家共用一个 Durable Object，结构化记家里东西放哪了；账号走 auth.ikber.cc SSO。部署：python3 ~/workspace/custom-connectors/custom.cloudflare-ikber/bin/run_wrangler.py deploy --config /home/hatch/workspace/home-memory/wrangler.jsonc（wrangler 来自 ikber-s，无需本地安装）。","name":"home-memory","private":true,"version":"0.1.0"}
